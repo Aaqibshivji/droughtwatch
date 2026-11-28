@@ -1,0 +1,14 @@
+earthengine-api
+pandas
+numpy
+scipy
+scikit-learn
+xgboost
+lightgbm
+shap
+matplotlib
+geopandas
+joblib
+python-docx
+streamlit
+plotly

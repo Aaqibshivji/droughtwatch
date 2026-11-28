@@ -1,0 +1,4 @@
+
+# Large trained ML models
+outputs/models/droughtwatch_model.joblib
+outputs_noera5/models/droughtwatch_model.joblib

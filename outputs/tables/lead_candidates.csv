@@ -1,0 +1,49 @@
+Horizon,Candidate,Val PR-AUC (mean folds),"Val F1 (pooled, own threshold)",Selected
+3,"Previous setup (lead-1 model, no seasonal feature)",0.6908142339932115,0.666934835076428,False
+3,Previous model + seasonal-history feature,0.7083416751662699,0.6690279417552145,False
+3,Logistic Regression (tuned for lead 3),0.6639731058107919,0.6624153049023516,False
+3,Random Forest (tuned for lead 3),0.7107873315053155,0.6741479634247715,True
+3,LightGBM (tuned for lead 3),0.6964169992493571,0.6587406428885954,False
+3,Ensemble RF + LightGBM (tuned for lead 3),0.7102424215711487,0.6713450292397661,False
+4,"Previous setup (lead-1 model, no seasonal feature)",0.5650777296481461,0.5816207832493214,False
+4,Previous model + seasonal-history feature,0.5736402404850134,0.5762581636573185,False
+4,Logistic Regression (tuned for lead 4),0.5624912454548294,0.5853304284676834,False
+4,Random Forest (tuned for lead 4),0.5836660680520532,0.5984905660377359,True
+4,LightGBM (tuned for lead 4),0.5732919341377892,0.5655405405405406,False
+4,Ensemble RF + LightGBM (tuned for lead 4),0.5821573698240099,0.582659808963997,False
+5,"Previous setup (lead-1 model, no seasonal feature)",0.47323273870944393,0.5382014874915484,False
+5,Previous model + seasonal-history feature,0.4931010357625,0.5469631596415533,False
+5,Logistic Regression (tuned for lead 5),0.5047358299849818,0.5359784801613988,True
+5,Random Forest (tuned for lead 5),0.4965831901791937,0.5506216696269982,False
+5,LightGBM (tuned for lead 5),0.49959848991361056,0.5383861483175433,False
+5,Ensemble RF + LightGBM (tuned for lead 5),0.49913880297211377,0.5557717250324254,False
+6,"Previous setup (lead-1 model, no seasonal feature)",0.4423786740931452,0.5187130663164806,False
+6,Previous model + seasonal-history feature,0.4706294843863771,0.531360566098424,False
+6,Logistic Regression (tuned for lead 6),0.463103032052239,0.5072258430150184,False
+6,Random Forest (tuned for lead 6),0.46728917440296514,0.5099118942731278,False
+6,LightGBM (tuned for lead 6),0.4788180546716204,0.5139198218262806,False
+6,Ensemble RF + LightGBM (tuned for lead 6),0.4809906089384952,0.5156054931335831,True
+7,"Previous setup (lead-1 model, no seasonal feature)",0.43665118031910255,0.5206442166910689,False
+7,Previous model + seasonal-history feature,0.45163999105315933,0.5201600492459219,False
+7,Logistic Regression (tuned for lead 7),0.44499108119471836,0.5009623315919715,False
+7,Random Forest (tuned for lead 7),0.4531179832659904,0.4947517730496454,False
+7,LightGBM (tuned for lead 7),0.4566340185876968,0.49668536460989293,False
+7,Ensemble RF + LightGBM (tuned for lead 7),0.4690974074413578,0.5017055890842299,True
+8,"Previous setup (lead-1 model, no seasonal feature)",0.4056640379475841,0.4902744471089795,False
+8,Previous model + seasonal-history feature,0.41460169989830875,0.4978902953586498,False
+8,Logistic Regression (tuned for lead 8),0.4197256641685556,0.4852726742490522,False
+8,Random Forest (tuned for lead 8),0.4277373323151198,0.4827371695178849,True
+8,LightGBM (tuned for lead 8),0.41236461451005224,0.4815028901734104,False
+8,Ensemble RF + LightGBM (tuned for lead 8),0.41682797464475263,0.49809104258443465,False
+9,"Previous setup (lead-1 model, no seasonal feature)",0.39445760853667144,0.4868491680085883,False
+9,Previous model + seasonal-history feature,0.40260596225363093,0.4843335103558152,False
+9,Logistic Regression (tuned for lead 9),0.405811484763468,0.4742028985507246,False
+9,Random Forest (tuned for lead 9),0.4002200249584072,0.4803378200052784,False
+9,LightGBM (tuned for lead 9),0.41121376969453205,0.47865640307907625,False
+9,Ensemble RF + LightGBM (tuned for lead 9),0.41195616536749113,0.4927937915742794,True
+10,"Previous setup (lead-1 model, no seasonal feature)",0.37415712656639283,0.4686212745335595,False
+10,Previous model + seasonal-history feature,0.3926094528495955,0.47040971168437024,False
+10,Logistic Regression (tuned for lead 10),0.39748168488958635,0.46944375155899226,True
+10,Random Forest (tuned for lead 10),0.38829897364049626,0.4728839330968069,False
+10,LightGBM (tuned for lead 10),0.3924313712527403,0.4615028901734104,False
+10,Ensemble RF + LightGBM (tuned for lead 10),0.3956888531557932,0.4723865877712032,False
