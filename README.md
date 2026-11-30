@@ -18,6 +18,19 @@ Data Science course project: problem definition, real GEE dataset, preprocessing
 | Metrics and comparative analysis | `outputs/tables/classifier_metrics.csv`, `horizon_metrics.csv`; notebook sections 8-10 |
 | Code, dataset, paper (PDF), slides | this folder, `data/raw/`, `DroughtWatch_Paper.pdf`, `DroughtWatch_Presentation.pptx` |
 
+## Dataset
+District-month table for 46 districts of Sindh and Balochistan, 2001-01 to 2026-10 (14,260 rows), exported from Google Earth Engine with `01_gee_export.py`. The exported data is in `data/raw/`; the processed feature table is `outputs/feature_table.csv`.
+
+| Variable | GEE collection |
+|---|---|
+| Rainfall | [UCSB-CHG/CHIRPS/DAILY](https://developers.google.com/earth-engine/datasets/catalog/UCSB-CHG_CHIRPS_DAILY) |
+| Temperature, soil moisture, evaporation | [ECMWF/ERA5_LAND/MONTHLY_AGGR](https://developers.google.com/earth-engine/datasets/catalog/ECMWF_ERA5_LAND_MONTHLY_AGGR) |
+| NDVI (label source) | [MODIS/061/MOD13A2](https://developers.google.com/earth-engine/datasets/catalog/MODIS_061_MOD13A2) |
+| Land-surface temperature | [MODIS/061/MOD11A2](https://developers.google.com/earth-engine/datasets/catalog/MODIS_061_MOD11A2) |
+| Land cover mask | [MODIS/061/MCD12Q1](https://developers.google.com/earth-engine/datasets/catalog/MODIS_061_MCD12Q1) |
+| District boundaries | [FAO/GAUL/2015/level2](https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_2015_level2) |
+| ENSO / IOD indices | NOAA PSL (ONI, DMI), in `data/external/climate_indices.csv` |
+
 ## Run order (VS Code terminal, inside this folder)
 ```
 pip install -r requirements.txt

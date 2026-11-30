@@ -241,7 +241,7 @@ def main():
         doc.add_paragraph(l, style="List Bullet")
 
     H1("XII. Conclusion")
-    P(f"A leakage-free pipeline built from public Earth Engine datasets forecasts sustained vegetation drought in Sindh and Balochistan with precision {bt.Precision:.2f} and recall {bt.Recall:.2f} at a one-month lead using {best}, improving on persistence" + (f", with a clear advantage over persistence and the seasonal climatology at leads of up to {max(usable)} month(s) and lower-confidence outlooks beyond" if usable else "") + ". "
+    P(f"A leakage-free pipeline built from public Earth Engine datasets forecasts sustained vegetation drought in Sindh and Balochistan with precision {bt.Precision:.2f} and recall {bt.Recall:.2f} at a one-month lead using {best}, improving on persistence" + (", with a clear advantage over both baselines at one to three months on the 2022–2025 test years; longer leads give lower-confidence outlooks that the 2026 check did not confirm" if usable else "") + ". "
       "Future work includes pixel-level modelling, crop masks and irrigation data, sequence models, soil-moisture products such as SMAP, and SHAP-based explanations.")
     H1("Code and Data Availability")
     P(f"Code: {a.code_link}. Data: re-created with 01_gee_export.py from the public GEE collections in Table I; the processed table is saved in outputs/feature_table.csv.")
