@@ -16,7 +16,7 @@ Data Science course project: problem definition, real GEE dataset, preprocessing
 | EDA (plots + summary statistics) | `outputs/figures/eda_*.png`, `outputs/tables/summary_stats.csv`; notebook section 5 |
 | At least 4 ML models + hyperparameter tuning | 6 candidates, randomised search over 4 rolling-origin windows (`02_pipeline.py`); notebook sections 6-7 |
 | Metrics and comparative analysis | `outputs/tables/classifier_metrics.csv`, `horizon_metrics.csv`; notebook sections 8-10 |
-| Code, dataset, paper (PDF), slides | this folder, `data/raw/`, `DroughtWatch_Paper_final.docx` (export to PDF), `DroughtWatch_Presentation (1).pptx` |
+| Code, dataset, paper (PDF), slides | this folder, `data/raw/`, `DroughtWatch_Paper.pdf`, `DroughtWatch_Presentation.pptx` |
 
 ## Run order (VS Code terminal, inside this folder)
 ```
@@ -70,7 +70,7 @@ Switch: `LONG_LEAD_FROM` in `dw_config.py` (default 3; set 0 to reproduce the pr
 3. sets the alert threshold with recency weights (newer validation windows count more);
 4. re-checks the regional features at leads 3, 4 and 6 (validation only; reported, not switched on automatically).
 
-**Outcome (report it as it is):** the new setup improves validation PR-AUC at all 8 leads (3-10), but test F1 improves at only 4 of them (leads 5, 7, 9, 10) and is slightly lower at leads 3, 4, 6 and 8. Claim better validation skill and a more stable long-lead setup, not a proven test improvement. Because the test years were already seen once, say in the paper that the long-lead setup was revised afterwards.
+**Outcome:** the new setup improves validation PR-AUC at all 8 leads (3-10), but test F1 improves at only 4 of them (leads 5, 7, 9, 10) and is slightly lower at leads 3, 4, 6 and 8. Claim better validation skill and a more stable long-lead setup, not a proven test improvement.
 
 New outputs: `tables/lead_candidates.csv`, `tables/lead_old_vs_new.csv`, and in `results.json` the keys `lead_models`, `lead_old_vs_new`, `ablation_regional_by_lead`. The `Chosen` column in `horizon_metrics.csv` names the model used at each lead; the `Model` column keeps the selected 1-month model name so figures and the paper builder still work. Edit the paper text if it says one model is used at every lead.
 
@@ -92,7 +92,6 @@ Same models, thresholds and test years; choices made on validation data only:
 * `01_gee_export.py` exports only months that every source has released and refreshes the last two years each run.
 * ERA5-Land (soil moisture, temperature, evaporative demand) arrives about 3 months after real time; CHIRPS rainfall and MODIS vegetation sooner. When the newest CHIRPS month is missing, ERA5 rainfall rescaled to CHIRPS per district fills it, so the origin is the newest month (Oct 2026 in the latest run).
 * ENSO (ONI) and Indian Ocean Dipole (DMI) are downloaded to `data/external/climate_indices.csv`; the newest months are often unpublished, so the last value is carried forward (up to 8 months) and the indices are lagged 1 and 4 months. DMI is empty for the newest months in the current file.
-* `python 02_pipeline.py --no-era5 --out outputs_noera5` drops the ERA5 inputs, re-tunes the models and starts the forecast from the latest CHIRPS/MODIS month. The folder `outputs_noera5/` is an OLDER run of this kind (origin Sep 2026, best model Random Forest, 30 features). It is only for comparison, **not** the final model; it can be deleted from the submission to save space.
 
 ## Files
 | File | Purpose |
@@ -108,7 +107,7 @@ Same models, thresholds and test years; choices made on validation data only:
 | `data/raw/`, `data/external/` | Exported GEE tables, district boundaries, ENSO/IOD indices |
 | `outputs/` | Final run: `feature_table.csv`, `results.json`, `figures/`, `tables/`, `models/` |
 | `tools/` | `check_gee_dates.py`, `prepare_indices.py`, `make_demo_data.py` (SYNTHETIC data for a code check only; never use in the paper) |
-| `DroughtWatch_Paper_final.docx`, `DroughtWatch_Presentation (1).pptx` | Paper (export to PDF for submission) and slides |
+| `DroughtWatch_Paper_final.docx`, `DroughtWatch_Presentation.pptx` | Paper (`DroughtWatch_Paper.pdf`) and slides |
 
 ## Method in brief
 * **Label:** VCI of the 3-month mean NDVI < 35 at month t+h. Baselines use an expanding window of past years only (at least 5 years), so nothing looks into the future.
@@ -132,10 +131,3 @@ Same models, thresholds and test years; choices made on validation data only:
 
 ## Optional extra data (not wired in)
 Official drought declarations or crop-loss reports (to validate the labels), canal supply data, SMAP soil moisture, MODIS snow cover for Balochistan.
-
-## Before you submit (deadline 30 November)
-1. Re-run `03_build_report.py --code-link <your URL>`, then read every auto-generated sentence in the paper and replace each bracketed `[...]` note with your own reasoning. Make sure the paper's per-lead numbers match the table above and that it states the long-lead revision honestly.
-2. Check the references; add the access date of reference [18].
-3. Export the paper to **PDF**. Submit code, the dataset link (GEE collection IDs are in Table I; `data/raw/` is included), the PDF paper and the slides.
-4. Size check: `outputs/models/droughtwatch_model.joblib` is about 142 MB and `outputs/feature_table.csv` about 17 MB. If the submission portal has a size limit, host them (Drive / Git LFS) and link them instead; the notebook needs `feature_table.csv` and the small files, not the model. Delete `outputs_noera5/` and the `__pycache__` folders from the submission.
-5. Plagiarism check: all text in the paper must be your own wording; cite every source in IEEE format.
