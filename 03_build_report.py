@@ -31,9 +31,12 @@ REFS = [
  "K. Didan, \"MOD13A2 MODIS/Terra Vegetation Indices 16-Day L3 Global 1km SIN Grid V061,\" NASA EOSDIS Land Processes DAAC, 2021, doi: 10.5067/MODIS/MOD13A2.061.",
  "Z. Wan, S. Hook, and G. Hulley, \"MOD11A2 MODIS/Terra Land Surface Temperature/Emissivity 8-Day L3 Global 1km SIN Grid V061,\" NASA EOSDIS Land Processes DAAC, 2021, doi: 10.5067/MODIS/MOD11A2.061.",
  "M. Friedl and D. Sulla-Menashe, \"MCD12Q1 MODIS/Terra+Aqua Land Cover Type Yearly L3 Global 500m SIN Grid V061,\" NASA EOSDIS Land Processes DAAC, 2022, doi: 10.5067/MODIS/MCD12Q1.061.",
- "U. Gandhi, \"End-to-End Google Earth Engine,\" Spatial Thoughts. [Online]. Available: https://courses.spatialthoughts.com/end-to-end-gee.html (accessed: <date>).",
+ "U. Gandhi, \"End-to-End Google Earth Engine,\" Spatial Thoughts. [Online]. Available: https://courses.spatialthoughts.com/end-to-end-gee.html (accessed: Nov. 30, 2026).",
  "J. Davis and M. Goadrich, \"The relationship between precision-recall and ROC curves,\" in Proc. 23rd Int. Conf. Machine Learning, 2006, pp. 233–240.",
  "B. W. Matthews, \"Comparison of the predicted and observed secondary structure of T4 phage lysozyme,\" Biochim. Biophys. Acta, vol. 405, no. 2, pp. 442–451, 1975.",
+ "N. Khan et al., \"Prediction of droughts over Pakistan using machine learning algorithms,\" Adv. Water Resour., vol. 139, Art. no. 103562, 2020, doi: 10.1016/j.advwatres.2020.103562.",
+ "J. Rhee and J. Im, \"Meteorological drought forecasting for ungauged areas based on machine learning: Using long-range climate forecast and remote sensing data,\" Agric. For. Meteorol., vol. 237–238, pp. 105–122, 2017, doi: 10.1016/j.agrformet.2017.02.011.",
+ "S. Park, J. Im, E. Jang, and J. Rhee, \"Drought assessment and monitoring through blending of multi-sensor indices using machine learning approaches for different climate regions,\" Agric. For. Meteorol., vol. 216, pp. 157–169, 2016, doi: 10.1016/j.agrformet.2015.10.011.",
 ]
 
 
@@ -46,7 +49,7 @@ def main():
     D = R["data"]; best = R["best"]; bs = R["bootstrap_f1_gain"]
     M = pd.DataFrame(R["metrics"]); H = pd.DataFrame(R["horizons"]); E = R["eda"]
     vm = M[M.split.str.startswith("validation")].reset_index(drop=True); tm = M[M.split == "test"].reset_index(drop=True)
-    bt = tm[tm.Model == best].iloc[0]; pe = tm[tm.Model.str.startswith("Persistence")].iloc[0]; rg = tm[tm.Model.str.startswith("Random")].iloc[0]
+    bt = tm[tm.Model == best].iloc[0]; pe = tm[tm.Model.str.startswith("Persistence")].iloc[0]; rg = tm[tm.Model.str.startswith("Random guess")].iloc[0]
     HZL = R.get("horizon_list", [1, 2, 3]); HMAX = max(HZL)
     folds_txt = "; ".join(f"{lo}–{hi}" for lo, hi in R["folds"])
 
@@ -170,14 +173,14 @@ def main():
     FIG("test_pr.png", "Precision–recall curves on the test years.", 4.6); FIG("confusion.png", f"Confusion matrix of {best} on the test years.", 3.2); FIG("validation_folds.png", f"Validation PR-AUC of {best} per window.", 4.6)
 
     H1("VIII. Comparative Analysis")
-    learned = tm[~tm.Model.str.startswith(("Persistence", "Random", "Seasonal"))].sort_values("F1", ascending=False)
+    learned = tm[~tm.Model.str.startswith(("Persistence", "Random guess", "Seasonal"))].sort_values("F1", ascending=False)
     cmr = tm[tm.Model == "Seasonal climatology"]; cm_f1 = f"{cmr.F1.iloc[0]:.2f}" if len(cmr) else "n/a"
     P("On the test years the learned models rank by F1 as: " + "; ".join(f"{r.Model} ({r.F1:.2f})" for r in learned.itertuples()) + f". Persistence reaches F1 {pe.F1:.2f}, the seasonal climatology {cm_f1}, and a random guess {rg.F1:.2f}. "
       f"The model chosen on validation data, {best}, attains precision {bt.Precision:.2f}, recall {bt.Recall:.2f}, accuracy {bt.Accuracy:.2f}, balanced accuracy {bt.BalancedAcc:.2f} and MCC {bt.MCC:.2f}, against {pe.Precision:.2f}, {pe.Recall:.2f}, {pe.Accuracy:.2f}, {pe.BalancedAcc:.2f} and {pe.MCC:.2f} for persistence. "
       f"The block bootstrap gives an F1 difference of {bs['mean']:+.3f} (95% interval {bs['ci95'][0]:+.3f} to {bs['ci95'][1]:+.3f}); "
       + ("the interval excludes zero, so the improvement over persistence is statistically clear." if bs["ci95"][0] > 0 else "the interval includes zero, so the improvement over persistence is indicative rather than established."))
     spread = learned.F1.max() - learned.F1.min()
-    P(f"The five learned models differ by {spread:.2f} in F1, so " + ("model choice matters less than feature design; the gradient-boosting and forest models are close and should be described as comparable. " if spread < 0.08 else "model choice matters noticeably. ")
+    P(f"The six learned models differ by {spread:.2f} in F1, so " + ("model choice matters less than feature design; the gradient-boosting and forest models are close and should be described as comparable. " if spread < 0.08 else "model choice matters noticeably. ")
       + f"Only {100 * D['prevalence_test']:.0f}% of test district-months are drought, so accuracy near {bt.Accuracy:.2f} is largely driven by the majority class; precision, recall, balanced accuracy and MCC are the informative measures.")
     pp = pd.DataFrame(R["by_province"]); TAB(pp, "TEST PERFORMANCE BY PROVINCE")
     H2("A. Lead-time analysis")
